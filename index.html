@@ -143,11 +143,29 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 // ---- Edit these ----
 var FROM="Ruddransh";
 var MY_WHATSAPP="919015427131"; // country code + number, no +
+var FORM_ENDPOINT="https://formspree.io/f/xjyrwkye";
 // --------------------
 var $=function(i){return document.getElementById(i)},R=Math.random;
 var nm=decodeURIComponent((location.hash||"").slice(1)).replace(/[<>&"]/g,"").trim().slice(0,24)||"Tanisha";
 document.querySelectorAll(".nm").forEach(function(e){e.textContent=nm});document.title="A story for "+nm;
 $("sig").textContent="Yours, "+FROM;
+
+function notifyYes(){
+  if(!FORM_ENDPOINT)return;
+  try{
+    fetch(FORM_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        for:nm,
+        from:FROM,
+        answer:"Yes",
+        time:new Date().toISOString()
+      }),
+      keepalive:true
+    }).catch(function(){});
+  }catch(e){}
+}
 
 /* ---------- illustrated scenes ---------- */
 function stars(n,w,h){var s="";for(var i=0;i<n;i++)s+='<circle class="tw" style="animation-delay:'+(R()*4).toFixed(1)+'s" cx="'+(R()*w|0)+'" cy="'+(R()*h|0)+'" r="'+(R()*1.3+.3).toFixed(1)+'" fill="#fff"/>';return s}
@@ -201,7 +219,7 @@ $("heart").onclick=function(e){lk++;$("lk").textContent=lk;var r=this.getBoundin
 
 /* poll */
 var done=false;
-$("py").onclick=function(){if(done)return;done=true;this.querySelector("i").style.width="100%";$("pn").textContent="100% said yes";
+$("py").onclick=function(){if(done)return;done=true;notifyYes();this.querySelector("i").style.width="100%";$("pn").textContent="100% said yes";
  var r=this.getBoundingClientRect();burst(80,r.left+r.width/2,r.top+r.height/2);setTimeout(function(){burst(100,W/2,H*.5)},900);
  setTimeout(function(){$("fin").classList.add("on");burst(140,W/2,H*.55);rideShow();
   if(MY_WHATSAPP){var a=$("reply");a.style.display="block";a.href="https://wa.me/"+MY_WHATSAPP+"?text="+encodeURIComponent("Yes! "+nm+" here. When are you free?")}},2600)};
